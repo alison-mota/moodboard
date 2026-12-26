@@ -1,0 +1,11 @@
+{
+  "name": "moodboard",
+  "displayName": "Moodboard",
+  "version": "1.0.0",
+  "description": "A clickable moodboard for each Claude project, with a task queue that Claude works through. Interface in Portuguese and English.",
+  "author": { "name": "alison-mota", "url": "https://github.com/alison-mota" },
+  "homepage": "https://github.com/alison-mota/moodboard",
+  "repository": "https://github.com/alison-mota/moodboard",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "keywords": ["moodboard", "canvas", "design", "references", "tasks", "queue"]
+}

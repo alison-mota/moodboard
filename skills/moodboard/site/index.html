@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moodboard</title>
+<meta name="claude:search" content="Clickable moodboard, close to a Figma board: drag images, notes, titles, charts and colors around pages grouped in books. It has a task queue tied to the items, and the Run button sends the queue to Claude. Also called reference board, inspiration wall or project visual board.">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<main id="palco" aria-label="Moodboard">
+  <div id="mundo"></div>
+  <div id="sobre"></div>
+  <div id="paineis"></div>
+  <div id="avisos" role="status" aria-live="polite"></div>
+</main>
+<input id="escolher" type="file" accept="image/png,image/jpeg,image/gif,image/webp,image/avif,image/svg+xml" multiple hidden>
+<noscript>Moodboard needs JavaScript. O Moodboard precisa de JavaScript.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

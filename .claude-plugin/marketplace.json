@@ -1,0 +1,12 @@
+{
+  "name": "moodboard",
+  "owner": { "name": "alison-mota" },
+  "description": "Moodboard for Claude.",
+  "plugins": [
+    {
+      "name": "moodboard",
+      "source": "./",
+      "description": "A clickable moodboard for each Claude project, with a task queue that Claude works through."
+    }
+  ]
+}
