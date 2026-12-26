@@ -27,6 +27,7 @@ const DESENHO = {
   mover: '<path d="M4.5 3.5l11 5-4.7 1.8L9 15z"/>', mao: '<path d="M6.5 10V5.2a1.2 1.2 0 012.4 0V9M8.9 8.6V4a1.2 1.2 0 012.4 0v4.6M11.3 8.8V5a1.2 1.2 0 012.4 0v6.6c0 3-1.6 5-4.4 5-2.2 0-3.3-1-4.3-2.9l-1.6-3c-.6-1.2.9-2 1.7-1L6.5 11"/>',
   titulo: '<path d="M4.5 6V4.5h11V6M10 4.5v11M7.8 15.5h4.4"/>', nota: '<path d="M4 4h12v8l-4 4H4zM12 16v-4h4M7 8h6M7 11h2.5"/>', imagem: '<rect x="3" y="4" width="14" height="12" rx="2"/><circle cx="7.4" cy="8.2" r="1.3"/><path d="M3.6 14.6 8 11l2.4 2 3-3.6 3.4 4"/>',
   grafico: '<path d="M4.5 16V9.5M10 16V4M15.5 16v-4.5"/>', cores: '<rect x="3" y="5" width="14" height="10" rx="2"/><path d="M7.6 5v10M12.3 5v10"/>', mais: '<path d="M10 4.5v11M4.5 10h11"/>', menos: '<path d="M4.5 10h11"/>',
+  recuo: '<path d="M8 4.5l5.5 5.5L8 15.5"/>',
   abrir: '<path d="M11.5 3.5h5v5M16.5 3.5l-6 6M8.5 16.5h-5v-5M3.5 16.5l6-6"/>', fechar: '<path d="M16.5 8.5h-5v-5M11.5 8.5l5-5M3.5 11.5h5v5M8.5 11.5l-5 5"/>', copiar: '<rect x="7" y="7" width="9.5" height="9.5" rx="2"/><path d="M13 7V5.5a2 2 0 00-2-2H5.5a2 2 0 00-2 2V11a2 2 0 002 2H7"/>',
   lixo: '<path d="M4 6h12M8 6V4h4v2M5.5 6l.8 10h7.4l.8-10M8.5 9v4M11.5 9v4"/>', lapis: '<path d="M4 16l.8-3.4L13 4.4a1.4 1.4 0 012 0l.6.6a1.4 1.4 0 010 2L7.4 15.2z"/>', play: '<path d="M6.5 4.5l9 5.5-9 5.5z" fill="currentColor"/>', parar: '<rect x="5.5" y="5.5" width="9" height="9" rx="1.5" fill="currentColor"/>',
   sobe: '<path d="M10 15.5v-11M5.5 9L10 4.5 14.5 9"/>', desce_curto: '<path d="M5.5 8l4.5 4.5L14.5 8"/>', desce: '<path d="M10 4.5v11M5.5 11l4.5 4.5 4.5-4.5"/>', x: '<path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/>', volta: '<path d="M7.5 5L4 8.5 7.5 12M4 8.5h7.5a4 4 0 010 8H9"/>', vai: '<path d="M12.5 5L16 8.5 12.5 12M16 8.5H8.5a4 4 0 000 8H11"/>',
@@ -42,7 +43,7 @@ let S = null // o que está salvo: { board, fila }
 let L = null // a ligação com o banco
 let caminho = { por: null } // por onde a fila chega no Claude
 let mandando = false
-const V = { pagina: null, sel: new Set(), ferramenta: 'mover', espaco: false, vista: { x: 0, y: 0, z: 1 }, livre: false, amplo: null, aberto: null, editando: null, holofote: false }
+const V = { pagina: null, sel: new Set(), ferramenta: 'mover', espaco: false, vista: { x: 0, y: 0, z: 1 }, livre: false, amplo: null, recuo: false, aberto: null, editando: null, holofote: false }
 const pagina = () => S.board.paginas.find((p) => p.id === V.pagina) || S.board.paginas[0]
 const livro = () => S.board.livros.find((l) => l.id === pagina().livro) || S.board.livros[0]
 const doLivro = (id = livro().id) => S.board.paginas.filter((p) => p.livro === id)
@@ -99,7 +100,7 @@ const desfazer = () => refazer(passado, futuro, 'volta')
 const refaz = () => refazer(futuro, passado, 'vai')
 
 // ---------- vista ----------
-const margens = () => (V.amplo ? { l: innerWidth <= 1020 ? 148 : 212, r: 348, t: 36, b: 92 } : { l: 24, r: 24, t: innerWidth <= 560 ? 130 : 84, b: 92 })
+const margens = () => (V.amplo ? { l: innerWidth <= 1020 ? 148 : 212, r: V.recuo ? 60 : 372, t: 36, b: 92 } : { l: 24, r: 24, t: innerWidth <= 560 ? 130 : 84, b: 92 })
 const caixa = (itens) => { const g = itens.map(geo); const x = Math.min(...g.map((i) => i.x)), y = Math.min(...g.map((i) => i.y)); return { x, y, w: Math.max(...g.map((i) => i.x + i.w)) - x, h: Math.max(...g.map((i) => i.y + i.h)) - y } }
 function encaixar(macio = true, itens = pagina().itens) {
   const m = margens(), W = Math.max(160, innerWidth - m.l - m.r), H = Math.max(160, innerHeight - m.t - m.b)
@@ -259,7 +260,7 @@ function desenharPaineis(forca) {
   painelAss = ass
   const rolagem = Object.fromEntries([...paineis.querySelectorAll('[data-rola]')].map((n) => [n.dataset.rola, n.scrollTop]))
   const ps = [barraFerramentas()]
-  if (V.amplo) ps.push(trilho(), lado(sel))
+  if (V.amplo) ps.push(trilho(), lado(sel), puxador())
   else {
     ps.push(pilulaPaginas(), canto())
     if (V.aberto === 'fila') ps.push(el('div.flut.lado.solta.coluna', { 'data-rola': 'fila' }, painelFila()))
@@ -407,6 +408,16 @@ async function copiarPedido(fila, l) {
 }
 async function olharClaude() { const c = await verCaminho(L), mudou = c.por !== caminho.por; caminho = c; if (mudou && S) desenhar() }
 
+// o painel da direita recua e volta no mesmo botão. A escolha fica neste navegador
+const nomePuxador = () => (V.recuo ? fala('Mostrar o painel') : fala('Recuar o painel'))
+const puxador = () => el('button.flut.puxador', { type: 'button', title: nomePuxador(), 'aria-label': nomePuxador(), 'aria-expanded': String(!V.recuo), onclick: () => recuar(!V.recuo) }, icone('recuo', 18), fazendo() ? el('i.selo.vivo') : naFila().length > 0 && el('i.selo', {}, String(naFila().length)))
+function recuar(sim) {
+  V.recuo = sim; guarda.por('recuo', sim ? '1' : '0')
+  document.body.classList.toggle('recuo', sim)
+  const b = $('.puxador') // muda no lugar, pra deslizar em vez de piscar
+  if (b) { b.title = nomePuxador(); b.setAttribute('aria-label', b.title); b.setAttribute('aria-expanded', String(!sim)) }
+  if (V.livre) desenharVista(); else encaixar()
+}
 function lado(sel) {
   return el('aside.flut.lado.coluna', { 'aria-label': fala('Quadro e fila'), 'data-rola': 'lado' }, sel.length ? [sel.length === 1 ? painelQuadro(sel[0]) : painelVarios(sel), el('hr'), painelFila()] : [painelFila(), el('hr'), painelBoard()])
 }
@@ -778,6 +789,8 @@ const mostraInicio = setTimeout(() => avisos.append(inicio), 500)
   const g = guarda.ler('amplo')
   V.querAmplo = g === null ? innerWidth >= 1180 : g === '1'
   V.amplo = V.querAmplo && cabe()
+  V.recuo = guarda.ler('recuo') === '1'
+  document.body.classList.toggle('recuo', V.recuo)
   document.body.classList.toggle('amplo', V.amplo)
 }
 ligar({ nome: 'Moodboard', aoChegar: chegou, aoAvisar: (q) => { if (q === 'claude') { if (L) { olharClaude(); desenharVistaPro() } } else avisar(fala(RECADO[q])) } }).then((l) => {

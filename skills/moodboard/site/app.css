@@ -141,3 +141,13 @@ kbd { padding: 1px 6px; border: 1px solid var(--borda); border-radius: 5px; font
 .opcao input { margin: 3px 0 0; width: 17px; height: 17px; flex: none; accent-color: #ffc861 }
 .opcao b { display: block; font-weight: 600 } .opcao small { display: block; color: var(--fraco); font-size: 13px; line-height: 1.35 }
 .idioma { justify-content: space-between }
+
+/* recuo do painel da direita */
+.puxador { right: 324px; top: 32px; width: 32px; min-height: 60px; padding: 8px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 13px 0 0 13px; color: var(--texto); cursor: pointer; transition: right .28s cubic-bezier(.2, .8, .2, 1) }
+.puxador:hover { background: #2c3969 } .puxador::before { content: ""; position: absolute; inset: -6px 0 -6px -10px }
+.puxador svg { transition: transform .28s } .puxador .selo { display: none }
+.amplo .lado { transition: transform .28s cubic-bezier(.2, .8, .2, 1), visibility 0s }
+.amplo.recuo .lado { transform: translateX(calc(100% + 24px)); visibility: hidden; transition: transform .28s cubic-bezier(.2, .8, .2, 1), visibility 0s .28s }
+.amplo.recuo .puxador { right: 0; width: 38px; min-height: 72px } .amplo.recuo .puxador svg { transform: rotate(180deg) } .amplo.recuo .puxador .selo { display: grid }
+.amplo.recuo .ferramentas, .amplo.recuo .vazio { left: calc(50% + 76px) }
+@media (max-width: 1020px) { .amplo.recuo .ferramentas, .amplo.recuo .vazio { left: calc(50% + 44px) } }

@@ -22,6 +22,7 @@ export const EN = {
   'Cor {n}, {c}': 'Color {n}, {c}', 'Cor nova': 'New color', 'Tirar a cor {c}': 'Remove color {c}', 'Cores de {nome}': 'Colors from {nome}', 'imagem': 'image',
   'Pra frente': 'To front', 'Pra trás': 'To back', '{n} quadros': '{n} items', 'Texto do quadro': 'Item text',
   'Lampião': 'Lantern', 'Céu': 'Sky', 'Tinta': 'Ink',
+  'Recuar o painel': 'Collapse panel', 'Mostrar o painel': 'Show panel',
   // toolbar
   'Ferramentas': 'Tools', 'Mover quadros (V)': 'Move items (V)', 'Andar pelo board (H ou espaço)': 'Pan the board (H or space)', 'Imagem (I)': 'Image (I)', 'Nota (N)': 'Note (N)', 'Título (T)': 'Title (T)',
   'Desfazer': 'Undo', 'Desfazer (Ctrl+Z)': 'Undo (Ctrl+Z)', 'Refazer (Ctrl+Shift+Z)': 'Redo (Ctrl+Shift+Z)', 'Diminuir zoom': 'Zoom out', 'Aumentar zoom': 'Zoom in', 'Mostrar tudo': 'Show all', 'Mostrar tudo (1)': 'Show all (1)',
